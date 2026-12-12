@@ -1,4 +1,6 @@
 # Proyecto Git CI/CD
 
 AppVersion-0
-- AppVersion-1 - 11/12/2026 19:35
+Cambio de prueba desde cuenta colaboradora
+- Añadida feature: feature/mi-feature
+- Añadida feature: develop

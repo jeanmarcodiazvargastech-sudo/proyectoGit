@@ -1,0 +1,25 @@
+﻿name: Comparar DEV_TOKEN y LOCAL_DEV_TOKEN
+
+on:
+  push:
+
+jobs:
+  comparar-dev-token:
+    runs-on: self-hosted
+    steps:
+      - name: Comparar secret DEV_TOKEN contra variable local LOCAL_DEV_TOKEN
+        shell: pwsh
+        env:
+          SECRET_DEV_TOKEN: ${{ secrets.DEV_TOKEN }}
+        run: |
+          if ([string]::IsNullOrEmpty($env:SECRET_DEV_TOKEN) -or [string]::IsNullOrEmpty($env:LOCAL_DEV_TOKEN)) {
+            Write-Host "RESULTADO: No coinciden (falta DEV_TOKEN o LOCAL_DEV_TOKEN)."
+            exit 1
+          }
+
+          if ($env:SECRET_DEV_TOKEN -eq $env:LOCAL_DEV_TOKEN) {
+            Write-Host "RESULTADO: Coinciden. DEV_TOKEN y LOCAL_DEV_TOKEN tienen el mismo valor."
+          } else {
+            Write-Host "RESULTADO: No coinciden. DEV_TOKEN y LOCAL_DEV_TOKEN tienen distinto valor."
+            exit 1
+          }
